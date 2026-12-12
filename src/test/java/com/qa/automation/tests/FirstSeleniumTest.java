@@ -25,6 +25,7 @@ public class FirstSeleniumTest {
 		String actualTitle = driver.getTitle();
 
 		Assert.assertEquals(actualTitle, "Swag Labs", "Page title verification failed!");
+		System.out.println("Page title verification passed!");
 
 	}
 
