@@ -1,22 +1,10 @@
 
 package com.qa.automation.tests;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-public class FirstSeleniumTest {
-
-	private WebDriver driver;
-
-	@BeforeMethod
-	public void setUp() {
-		driver = new ChromeDriver();
-
-	}
+public class FirstSeleniumTest extends BaseTest {
 
 	@Test
 	public void launchBrowser() {
@@ -28,12 +16,4 @@ public class FirstSeleniumTest {
 		System.out.println("Page title verification passed!");
 
 	}
-
-	@AfterMethod
-	public void tearDown() {
-		if(driver != null) {
-			driver.quit();
-		}
-	}
-
 }
