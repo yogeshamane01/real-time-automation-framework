@@ -23,7 +23,7 @@ public class BasePage {
 	 */
 
 
-	public WebElement waitForVisibilitye(By locator) {
+	public WebElement waitForVisibility(By locator) {
 		
 		return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
 	}
