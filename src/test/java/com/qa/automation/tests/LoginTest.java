@@ -19,5 +19,23 @@ public class LoginTest extends BaseTest{
 		String actualTitle = driver.getTitle();
 		
 		Assert.assertEquals(actualTitle, "Swag Labs","Login verification failed!");
+		
+		String actualHeading = loginPage.getProductsPageHeading();	
+		Assert.assertEquals(actualHeading, "Products","Products page verification failed!");
+	}
+	
+	@Test
+	public void invalidUsernameTest() {
+		
+		driver.get("https://www.saucedemo.com/");
+		
+		LoginPage loginPage = new LoginPage(driver);
+		
+		loginPage.login("invalid_user", "secret_sauce");
+		String actualErrorMessage = loginPage.getLoginErrorMessage();
+		
+		String expectedErrorMessage = "Epic sadface: Username and password do not match any user in this service";
+		
+		Assert.assertEquals(actualErrorMessage, expectedErrorMessage,"Error message verification failed!");
 	}
 }

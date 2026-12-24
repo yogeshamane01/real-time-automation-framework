@@ -20,6 +20,8 @@ public class LoginPage extends BasePage{
     private By userLocator = By.id("user-name");
     private By passLocator = By.id("password");
     private By submitButtonLocator = By.id("login-button");
+    private By productsHeading  = By.className("title");
+    private By errorMessageLocator = By.cssSelector("h3[data-test='error']");
 
     public LoginPage(WebDriver driver) {
 
@@ -32,10 +34,17 @@ public class LoginPage extends BasePage{
 //    	username.sendKeys(user);
 //    	password.sendKeys(pass);
 //    	loginButton.click();
-    	
-    	
+    	    	
     	enterText(userLocator, user);
     	enterText(passLocator, pass);
     	clickElement(submitButtonLocator);
     }
+    
+    public String getProductsPageHeading() {
+    	return getElementText(productsHeading );
+    }
+    public String getLoginErrorMessage() {
+    	return getElementText(errorMessageLocator);
+    }
+    
 }
