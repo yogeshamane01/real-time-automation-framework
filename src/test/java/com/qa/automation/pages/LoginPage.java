@@ -34,8 +34,8 @@ public class LoginPage extends BasePage{
 //    	loginButton.click();
     	
     	
-    	waitForVisibility(userLocator).sendKeys(user);
-    	waitForVisibility(passLocator).sendKeys(pass);
-    	waitForClickability(submitButtonLocator).click();
+    	enterText(userLocator, user);
+    	enterText(passLocator, pass);
+    	clickElement(submitButtonLocator);
     }
 }

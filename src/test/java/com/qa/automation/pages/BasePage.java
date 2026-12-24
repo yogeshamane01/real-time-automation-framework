@@ -8,6 +8,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+
 public class BasePage {
 	
 	protected WebDriver driver;
@@ -36,5 +37,26 @@ public class BasePage {
 		
 		return wait.until(ExpectedConditions.elementToBeClickable(locator));
 	}
+	
+//	This method is used to click any button
+	public void clickElement(By locator) {
+		waitForClickability(locator).click();
+	}
+	
+//	This method is used to send the text in any field
+	public void enterText(By locator, String text) {
+		WebElement element = waitForVisibility(locator);
+		element.clear();
+		element.sendKeys(text);
+	}
+	
+//	 This method is used to get the Lable/Text of the field
+	public String getElementText(By locator) {
+		return waitForVisibility(locator).getText();
+	}
+	
+	
+	
+	
 	
 }
