@@ -38,4 +38,34 @@ public class LoginTest extends BaseTest{
 		
 		Assert.assertEquals(actualErrorMessage, expectedErrorMessage,"Error message verification failed!");
 	}
+	
+	@Test
+	public void invalidPasswordTest() {
+		
+		driver.get("https://www.saucedemo.com/");
+		
+		LoginPage loginPage = new LoginPage(driver);
+		
+		loginPage.login("standard_user", "wrong_password");
+		String actualErrorMessage = loginPage.getLoginErrorMessage();
+		
+		String expectedErrorMessage = "Epic sadface: Username and password do not match any user in this service";
+		
+		Assert.assertEquals(actualErrorMessage, expectedErrorMessage,"Error message verification failed!");
+	}
+	
+	@Test
+	public void blankCredentialsTest() {
+		
+		driver.get("https://www.saucedemo.com/");
+		
+		LoginPage loginPage = new LoginPage(driver);
+		
+		loginPage.login("", "");
+		String actualErrorMessage = loginPage.getLoginErrorMessage();
+		
+		String expectedErrorMessage = "Epic sadface: Username is required";
+		
+		Assert.assertEquals(actualErrorMessage, expectedErrorMessage,"Error message verification failed!");
+	}
 }
