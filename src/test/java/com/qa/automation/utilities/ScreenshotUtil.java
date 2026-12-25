@@ -15,7 +15,7 @@ import org.openqa.selenium.WebDriver;
 
 public class ScreenshotUtil {
 
-    public static void captureScreenshot(WebDriver driver, String fileName) {
+    public static String captureScreenshot(WebDriver driver, String fileName) {
 
         // Step 1: Convert WebDriver into TakesScreenshot
         TakesScreenshot screenshot = (TakesScreenshot) driver;
@@ -58,10 +58,12 @@ public class ScreenshotUtil {
 
             System.out.println("Screenshot saved: "
                     + destinationFile.getAbsolutePath());
+            return destinationFile.getAbsolutePath();
 
         } catch (IOException e) {
 
             System.out.println("Failed to save screenshot: " + e.getMessage());
+            return null;
 
         }
     }
