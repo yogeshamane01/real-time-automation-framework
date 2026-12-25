@@ -16,7 +16,7 @@ public class LoginPage extends BasePage{
 
     @FindBy(id = "login-button")
     private WebElement loginButton;
-    
+
     private By userLocator = By.id("user-name");
     private By passLocator = By.id("password");
     private By submitButtonLocator = By.id("login-button");
@@ -29,22 +29,22 @@ public class LoginPage extends BasePage{
 
         PageFactory.initElements(driver, this);
     }
-    
+
     public void login(String user, String pass) {
 //    	username.sendKeys(user);
 //    	password.sendKeys(pass);
 //    	loginButton.click();
-    	    	
+
     	enterText(userLocator, user);
     	enterText(passLocator, pass);
     	clickElement(submitButtonLocator);
     }
-    
+
     public String getProductsPageHeading() {
     	return getElementText(productsHeading );
     }
     public String getLoginErrorMessage() {
     	return getElementText(errorMessageLocator);
     }
-    
+
 }

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Real-Time Automation Framework">
+
+    <listeners>
+        <listener class-name="com.qa.automation.listeners.TestListener"/>
+    </listeners>
+
+    <test name="Regression Test Suite">
+        <classes>
+            <class name="com.qa.automation.tests.LoginTest"/>
+            <class name="com.qa.automation.tests.FirstSeleniumTest"/>
+            <class name="com.qa.automation.tests.TestNGAnnotationsDemo"/>
+        </classes>
+    </test>
+
+</suite>

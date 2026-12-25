@@ -5,6 +5,7 @@ target/
 .classpath
 .project
 .settings/
+Screenshot/
 
 # IntelliJ IDEA files
 .idea/
