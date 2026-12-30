@@ -1,3 +1,4 @@
+
 package com.qa.automation.pages;
 
 import org.openqa.selenium.By;
@@ -6,45 +7,58 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
-public class LoginPage extends BasePage{
+import com.qa.automation.utilities.Log;
 
-    @FindBy(id = "user-name")
-    private WebElement username;
+public class LoginPage extends BasePage {
 
-    @FindBy(id = "password")
-    private WebElement password;
+	@FindBy(id = "user-name")
+	private WebElement username;
 
-    @FindBy(id = "login-button")
-    private WebElement loginButton;
+	@FindBy(id = "password")
+	private WebElement password;
 
-    private By userLocator = By.id("user-name");
-    private By passLocator = By.id("password");
-    private By submitButtonLocator = By.id("login-button");
-    private By productsHeading  = By.className("title");
-    private By errorMessageLocator = By.cssSelector("h3[data-test='error']");
+	@FindBy(id = "login-button")
+	private WebElement loginButton;
 
-    public LoginPage(WebDriver driver) {
+	private By userLocator = By.id("user-name");
+	private By passLocator = By.id("password");
+	private By submitButtonLocator = By.id("login-button");
+	private By productsHeading = By.className("title");
+	private By errorMessageLocator = By.cssSelector("h3[data-test='error']");
 
-        super(driver);
+	public LoginPage(WebDriver driver) {
 
-        PageFactory.initElements(driver, this);
-    }
+		super(driver);
 
-    public void login(String user, String pass) {
-//    	username.sendKeys(user);
-//    	password.sendKeys(pass);
-//    	loginButton.click();
+		PageFactory.initElements(driver, this);
 
-    	enterText(userLocator, user);
-    	enterText(passLocator, pass);
-    	clickElement(submitButtonLocator);
-    }
+		Log.info("LoginPage initialized");
+	}
 
-    public String getProductsPageHeading() {
-    	return getElementText(productsHeading );
-    }
-    public String getLoginErrorMessage() {
-    	return getElementText(errorMessageLocator);
-    }
+	public void login(String user, String pass) {
 
+		Log.info("Login process started");
+
+		enterText(userLocator, user);
+
+		enterText(passLocator, pass);
+
+		clickElement(submitButtonLocator);
+
+		Log.info("Login process completed");
+	}
+
+	public String getProductsPageHeading() {
+
+		Log.info("Retrieving Products page heading");
+
+		return getElementText(productsHeading);
+	}
+
+	public String getLoginErrorMessage() {
+
+		Log.info("Retrieving login error message");
+
+		return getElementText(errorMessageLocator);
+	}
 }

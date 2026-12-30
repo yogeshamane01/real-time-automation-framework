@@ -9,6 +9,7 @@ import com.qa.automation.tests.BaseTest;
 import com.qa.automation.utilities.ExtentReportManager;
 import com.qa.automation.utilities.ScreenshotUtil;
 
+
 public class TestListener implements ITestListener {
 
     @Override
